@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portmapper"
+version = "0.1.0"
+description = "Shows which project or application is using each port"
+requires-python = ">=3.11"
+dependencies = ["fastapi", "uvicorn", "psutil"]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[project.scripts]
+ports = "app.core.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
