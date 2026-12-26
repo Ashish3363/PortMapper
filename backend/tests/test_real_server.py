@@ -14,6 +14,14 @@ from app.services.control.starter import StartError, start
 from app.services.control.stopper import stop
 from app.services.scanning.scanner import scan
 
+# Not "python -m http.server": it looks up the computer's name before it opens the port,
+# which can take very long on GitHub's macOS machines.
+SERVER = """
+import socketserver, sys
+address = ("127.0.0.1", int(sys.argv[1]))
+socketserver.TCPServer(address, socketserver.BaseRequestHandler).serve_forever()
+"""
+
 
 def find(port):
     return next((e for e in scan().ports if e.port == port and e.protocol == "tcp"), None)
@@ -25,12 +33,11 @@ def server(tmp_path, monkeypatch):
     project = tmp_path / "shop"
     project.mkdir()
     (project / "package.json").write_text('{"name": "my-shop"}')
+    (project / "server.py").write_text(SERVER)
     with socket.socket() as free:
         free.bind(("127.0.0.1", 0))
         port = free.getsockname()[1]
-    process = subprocess.Popen(
-        [sys.executable, "-m", "http.server", str(port), "--bind", "127.0.0.1"], cwd=project
-    )
+    process = subprocess.Popen([sys.executable, "server.py", str(port)], cwd=project)
     yield port
     process.kill()
     process.wait()

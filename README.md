@@ -135,7 +135,7 @@ uv run pytest
 
 **Differences between systems**
 
-- **Testing so far:** PortMapper has mainly been used on macOS. The tests have also passed on Linux, but it has not been tried on Windows yet.
+- **Testing so far:** PortMapper has mainly been used on macOS. The automated tests also pass on Linux and Windows, but it has not had everyday use there yet.
 - **Other users' ports, without admin rights:** macOS leaves them out, Linux lists them as "Unknown", and Windows should show most of them.
 - **On Windows, stopping is immediate.** Windows has no general way to ask a process to close first.
 - **Servers inside WSL** appear in Windows as `wslrelay`. Run PortMapper inside WSL to see their project names.
